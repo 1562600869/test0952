@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漆艺工作坊</title>
+<style>
+:root {
+  --bg: #1a1410;
+  --surface: #261e18;
+  --card: #2e241c;
+  --border: #4a3a2c;
+  --text: #e8ddd0;
+  --text2: #a89880;
+  --accent: #c8553d;
+  --accent2: #d4956a;
+  --gold: #c9a84c;
+  --green: #6a9e5c;
+  --blue: #5a8ebc;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: "PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+header {
+  background: linear-gradient(135deg, #2e1c10 0%, #1a1410 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+header .sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-left: 8px;
+}
+nav {
+  display: flex;
+  gap: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+}
+nav button {
+  background: none;
+  border: none;
+  color: var(--text2);
+  font-size: 14px;
+  padding: 14px 24px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  font-family: inherit;
+}
+nav button:hover { color: var(--text); }
+nav button.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+main { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
+.tab { display: none; }
+.tab.active { display: block; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--accent2);
+}
+.btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all .15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #b04530; }
+.btn-gold { background: var(--gold); color: #1a1410; font-weight:600; }
+.btn-gold:hover { background: #b89040; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-danger { background: #6e3030; color: #e8a0a0; }
+.btn-danger:hover { background: #8e3838; }
+.btn-ghost { background: transparent; color: var(--text2); border:1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface); color: var(--text); }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label { font-size: 12px; color: var(--text2); }
+.form-group input, .form-group select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  min-width: 140px;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--accent2);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(74,58,44,.4);
+  vertical-align: middle;
+}
+tr:hover td { background: rgba(74,58,44,.15); }
+.progress-bar {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.progress-bar .step-dot {
+  width: 28px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.progress-bar .step-dot.done {
+  background: var(--green);
+  border-color: var(--green);
+}
+.progress-bar .step-dot.current {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; }
+  50% { opacity:.5; }
+}
+.progress-label {
+  font-size: 11px;
+  color: var(--text2);
+  margin-left: 8px;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-card .direction {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-card .value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent2);
+}
+.stat-card .unit { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.stat-card .works-count { font-size: 12px; color: var(--text2); margin-top: 8px; }
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  min-width: 420px;
+  max-width: 90vw;
+}
+.modal h3 { color: var(--gold); margin-bottom: 16px; }
+.modal form { flex-direction: column; }
+.modal .form-group { width: 100%; }
+.modal .form-group input, .modal .form-group select { width: 100%; }
+.modal .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.empty { color: var(--text2); font-size: 13px; padding: 24px; text-align: center; }
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-dir { background: rgba(201,168,76,.15); color: var(--gold); }
+.badge-mat { background: rgba(106,158,92,.15); color: var(--green); }
+.work-detail { margin-top: 12px; }
+.step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.step-item .step-name {
+  font-weight: 600;
+  min-width: 60px;
+}
+.step-item .step-date {
+  color: var(--text2);
+  font-size: 12px;
+}
+.step-item .step-actions { margin-left: auto; }
+.step-item.completed { border-color: var(--green); }
+.step-item.completed .step-name { color: var(--green); }
+.step-item.pending .step-name { color: var(--text2); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>漆 艺 工 作 坊</h1>
+  <span class="sub">大漆工艺管理系统</span>
+</header>
+
+<nav id="nav">
+  <button class="active" data-tab="students">学员档案</button>
+  <button data-tab="works">作品记录</button>
+  <button data-tab="stats">统计概览</button>
+</nav>
+
+<main>
+  <!-- 学员档案 -->
+  <div id="tab-students" class="tab active">
+    <div class="card">
+      <h3>添加学员</h3>
+      <form id="form-student">
+        <div class="form-group">
+          <label>昵称</label>
+          <input type="text" id="s-nickname" required placeholder="学员昵称">
+        </div>
+        <div class="form-group">
+          <label>学习方向</label>
+          <select id="s-direction">
+            <option value="推光漆">推光漆</option>
+            <option value="螺钿">螺钿</option>
+            <option value="彩绘">彩绘</option>
+            <option value="雕漆">雕漆</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>加入日期</label>
+          <input type="date" id="s-join" required>
+        </div>
+        <button type="submit" class="btn btn-gold">添加</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>学员列表</h3>
+      <table>
+        <thead>
+          <tr><th>昵称</th><th>学习方向</th><th>加入日期</th><th>操作</th></tr>
+        </thead>
+        <tbody id="students-tbody"></tbody>
+      </table>
+      <div id="students-empty" class="empty" style="display:none;">暂无学员</div>
+    </div>
+  </div>
+
+  <!-- 作品记录 -->
+  <div id="tab-works" class="tab">
+    <div class="card">
+      <h3>添加作品</h3>
+      <form id="form-work">
+        <div class="form-group">
+          <label>学员</label>
+          <select id="w-student" required></select>
+        </div>
+        <div class="form-group">
+          <label>作品名</label>
+          <input type="text" id="w-name" required placeholder="作品名称">
+        </div>
+        <div class="form-group">
+          <label>胎体材料</label>
+          <select id="w-material">
+            <option value="木胎">木胎</option>
+            <option value="陶胎">陶胎</option>
+            <option value="布胎">布胎</option>
+            <option value="金属胎">金属胎</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>开始日期</label>
+          <input type="date" id="w-start" required>
+        </div>
+        <div class="form-group">
+          <label>预计完成</label>
+          <input type="date" id="w-expected">
+        </div>
+        <button type="submit" class="btn btn-gold">添加</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>作品列表</h3>
+      <div style="margin-bottom:12px;">
+        <div class="form-group" style="display:inline-flex;">
+          <label>按学员筛选</label>
+          <select id="w-filter" style="min-width:160px;">
+            <option value="">全部</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>学员</th><th>作品名</th><th>胎体</th><th>开始</th><th>预计完成</th><th>进度</th><th>操作</th></tr>
+        </thead>
+        <tbody id="works-tbody"></tbody>
+      </table>
+      <div id="works-empty" class="empty" style="display:none;">暂无作品</div>
+    </div>
+  </div>
+
+  <!-- 统计概览 -->
+  <div id="tab-stats" class="tab">
+    <div class="card">
+      <h3>学习方向平均完成时长统计</h3>
+      <div id="stats-grid" class="stat-grid"></div>
+      <div id="stats-empty" class="empty" style="display:none;">暂无已完成的工序数据</div>
+    </div>
+  </div>
+</main>
+
+<!-- 作品详情弹窗 -->
+<div id="work-modal" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <h3 id="modal-title">作品详情</h3>
+    <div id="modal-body"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 编辑学员弹窗 -->
+<div id="edit-student-modal" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <h3>编辑学员</h3>
+    <form id="form-edit-student">
+      <input type="hidden" id="es-id">
+      <div class="form-group">
+        <label>昵称</label>
+        <input type="text" id="es-nickname" required>
+      </div>
+      <div class="form-group">
+        <label>学习方向</label>
+        <select id="es-direction">
+          <option value="推光漆">推光漆</option>
+          <option value="螺钿">螺钿</option>
+          <option value="彩绘">彩绘</option>
+          <option value="雕漆">雕漆</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>加入日期</label>
+        <input type="date" id="es-join" required>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" onclick="closeEditStudent()">取消</button>
+        <button type="submit" class="btn btn-gold">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const STEPS = ["批灰","上底漆","打磨","装饰","推光"];
+const API = "";
+
+async function api(path, method="GET", body=null) {
+  const opts = { method, headers: {"Content-Type":"application/json"} };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(API + path, opts);
+  return res.json();
+}
+
+// Tab switching
+document.querySelectorAll("#nav button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#nav button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "works") loadWorks();
+    if (btn.dataset.tab === "stats") loadStats();
+  });
+});
+
+// ---- Students ----
+async function loadStudents() {
+  const students = await api("/api/students");
+  const tbody = document.getElementById("students-tbody");
+  const empty = document.getElementById("students-empty");
+  if (students.length === 0) {
+    tbody.innerHTML = "";
+    empty.style.display = "";
+    return;
+  }
+  empty.style.display = "none";
+  tbody.innerHTML = students.map(s => `
+    <tr>
+      <td>${esc(s.nickname)}</td>
+      <td><span class="badge badge-dir">${esc(s.direction)}</span></td>
+      <td>${esc(s.join_date)}</td>
+      <td>
+        <button class="btn btn-sm btn-ghost" onclick="editStudent(${s.id})">编辑</button>
+        <button class="btn btn-sm btn-danger" onclick="delStudent(${s.id})">删除</button>
+      </td>
+    </tr>
+  `).join("");
+  updateStudentSelects(students);
+}
+
+function updateStudentSelects(students) {
+  ["w-student","w-filter"].forEach(id => {
+    const sel = document.getElementById(id);
+    const val = sel.value;
+    if (id === "w-filter") {
+      sel.innerHTML = '<option value="">全部</option>' + students.map(s =>
+        `<option value="${s.id}">${esc(s.nickname)} (${esc(s.direction)})</option>`
+      ).join("");
+    } else {
+      sel.innerHTML = students.map(s =>
+        `<option value="${s.id}">${esc(s.nickname)} (${esc(s.direction)})</option>`
+      ).join("");
+    }
+    sel.value = val;
+  });
+}
+
+document.getElementById("form-student").addEventListener("submit", async e => {
+  e.preventDefault();
+  await api("/api/students", "POST", {
+    nickname: document.getElementById("s-nickname").value,
+    direction: document.getElementById("s-direction").value,
+    join_date: document.getElementById("s-join").value,
+  });
+  document.getElementById("form-student").reset();
+  document.getElementById("s-join").value = today();
+  loadStudents();
+});
+
+async function delStudent(id) {
+  if (!confirm("确定删除该学员？相关作品和工序也会被删除。")) return;
+  await api("/api/students/" + id, "DELETE");
+  loadStudents();
+}
+
+function editStudent(id) {
+  const row = document.querySelector(`#students-tbody tr`);
+  api("/api/students/" + id).then(s => {
+    document.getElementById("es-id").value = s.id;
+    document.getElementById("es-nickname").value = s.nickname;
+    document.getElementById("es-direction").value = s.direction;
+    document.getElementById("es-join").value = s.join_date;
+    document.getElementById("edit-student-modal").style.display = "";
+  });
+}
+
+function closeEditStudent() {
+  document.getElementById("edit-student-modal").style.display = "none";
+}
+
+document.getElementById("form-edit-student").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = document.getElementById("es-id").value;
+  await api("/api/students/" + id, "PUT", {
+    nickname: document.getElementById("es-nickname").value,
+    direction: document.getElementById("es-direction").value,
+    join_date: document.getElementById("es-join").value,
+  });
+  closeEditStudent();
+  loadStudents();
+});
+
+// ---- Works ----
+async function loadWorks() {
+  const filter = document.getElementById("w-filter").value;
+  const url = filter ? "/api/works?student_id=" + filter : "/api/works";
+  const works = await api(url);
+  const tbody = document.getElementById("works-tbody");
+  const empty = document.getElementById("works-empty");
+  if (works.length === 0) {
+    tbody.innerHTML = "";
+    empty.style.display = "";
+    return;
+  }
+  empty.style.display = "none";
+  tbody.innerHTML = works.map(w => {
+    const prog = w.progress;
+    const dots = STEPS.map((step, i) => {
+      const done = prog.completed_steps.includes(step);
+      return `<div class="step-dot ${done ? 'done' : ''}" title="${step}${done?' ✓':''}"></div>`;
+    }).join("");
+    return `
+    <tr>
+      <td>${esc(w.student_nickname)}</td>
+      <td>${esc(w.name)}</td>
+      <td><span class="badge badge-mat">${esc(w.base_material)}</span></td>
+      <td>${esc(w.start_date)}</td>
+      <td>${esc(w.expected_end_date || '-')}</td>
+      <td>
+        <div class="progress-bar">${dots}<span class="progress-label">${prog.done}/${prog.total}</span></div>
+      </td>
+      <td>
+        <button class="btn btn-sm btn-primary" onclick="showWork(${w.id})">工序</button>
+        <button class="btn btn-sm btn-danger" onclick="delWork(${w.id})">删除</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+document.getElementById("w-filter").addEventListener("change", loadWorks);
+
+document.getElementById("form-work").addEventListener("submit", async e => {
+  e.preventDefault();
+  await api("/api/works", "POST", {
+    student_id: parseInt(document.getElementById("w-student").value),
+    name: document.getElementById("w-name").value,
+    base_material: document.getElementById("w-material").value,
+    start_date: document.getElementById("w-start").value,
+    expected_end_date: document.getElementById("w-expected").value || null,
+  });
+  document.getElementById("form-work").reset();
+  document.getElementById("w-start").value = today();
+  loadWorks();
+});
+
+async function delWork(id) {
+  if (!confirm("确定删除该作品？")) return;
+  await api("/api/works/" + id, "DELETE");
+  loadWorks();
+}
+
+async function showWork(id) {
+  const w = await api("/api/works/" + id);
+  document.getElementById("modal-title").textContent = w.name + " - 工序详情";
+  const completedSteps = (w.processes || []).map(p => p.step);
+  let html = `
+    <div style="margin-bottom:12px;">
+      <span style="color:var(--text2)">学员:</span> ${esc(w.student_nickname)}
+      &nbsp;&nbsp;
+      <span class="badge badge-mat">${esc(w.base_material)}</span>
+      &nbsp;&nbsp;
+      <span style="color:var(--text2)">开始:</span> ${esc(w.start_date)}
+      &nbsp;&nbsp;
+      <span style="color:var(--text2)">进度:</span> ${w.progress.done}/${w.progress.total}
+    </div>
+    <div class="step-list">
+  `;
+  STEPS.forEach(step => {
+    const proc = (w.processes || []).find(p => p.step === step);
+    const isDone = !!proc;
+    html += `
+      <div class="step-item ${isDone ? 'completed' : 'pending'}">
+        <span class="step-name">${step}</span>
+        ${isDone
+          ? `<span class="step-date">完成于 ${esc(proc.completed_date)}</span>
+             <span class="step-actions"><button class="btn btn-sm btn-danger" onclick="delProcess(${proc.id}, ${w.id})">撤销</button></span>`
+          : `<span class="step-date" style="color:var(--text2)">未完成</span>
+             <span class="step-actions">
+               <input type="date" id="proc-date-${step}" value="${today()}" style="background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 8px;color:var(--text);font-size:12px;">
+               <button class="btn btn-sm btn-gold" onclick="addProcess(${w.id},'${step}')">完成</button>
+             </span>`
+        }
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById("modal-body").innerHTML = html;
+  document.getElementById("work-modal").style.display = "";
+}
+
+async function addProcess(workId, step) {
+  const dateInput = document.getElementById("proc-date-" + step);
+  await api("/api/processes", "POST", {
+    work_id: workId,
+    step: step,
+    completed_date: dateInput ? dateInput.value : today(),
+  });
+  showWork(workId);
+}
+
+async function delProcess(procId, workId) {
+  if (!confirm("确定撤销该工序？")) return;
+  await api("/api/processes/" + procId, "DELETE");
+  showWork(workId);
+}
+
+function closeModal() {
+  document.getElementById("work-modal").style.display = "none";
+}
+
+// ---- Stats ----
+async function loadStats() {
+  const stats = await api("/api/stats/direction");
+  const grid = document.getElementById("stats-grid");
+  const empty = document.getElementById("stats-empty");
+  if (stats.length === 0) {
+    grid.innerHTML = "";
+    empty.style.display = "";
+    return;
+  }
+  empty.style.display = "none";
+  grid.innerHTML = stats.map(s => `
+    <div class="stat-card">
+      <div class="direction">${esc(s.direction)}</div>
+      <div class="value">${s.avg_days !== null ? Math.round(s.avg_days) : '-'}</div>
+      <div class="unit">平均完成天数</div>
+      <div class="works-count">已完成作品: ${s.total_works}</div>
+    </div>
+  `).join("");
+}
+
+// ---- Helpers ----
+function esc(s) {
+  if (s == null) return "";
+  const d = document.createElement("div");
+  d.textContent = String(s);
+  return d.innerHTML;
+}
+
+function today() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+// Click outside modal to close
+document.getElementById("work-modal").addEventListener("click", e => {
+  if (e.target === document.getElementById("work-modal")) closeModal();
+});
+document.getElementById("edit-student-modal").addEventListener("click", e => {
+  if (e.target === document.getElementById("edit-student-modal")) closeEditStudent();
+});
+
+// Init
+document.getElementById("s-join").value = today();
+document.getElementById("w-start").value = today();
+loadStudents();
+</script>
+
+</body>
+</html>
